@@ -11,7 +11,7 @@ Suppose the terms of an integer sequence agree modulo $p$ whenever their indices
 Let $a_0,a_1,\ldots$ be integers. Assume that for every $n\ge 0$ and every prime $p$,
 
 $$
-a_{n+p}\equiv a_n\pmod p, \qquad \limsup_{n\to\infty}|a_n|^{1/n}<e.
+a_{n+p}\equiv a_n\pmod p, \qquad \limsup_{n\to\infty}|a_n|^{1/n}\lt e.
 $$
 
 Then one polynomial $P\in\mathbb{Q}[X]$ satisfies $P(n)=a_n$ for every $n\ge 0$.
@@ -20,7 +20,7 @@ Sequences satisfying the congruences are called **primary pseudo-polynomials**. 
 
 ## Why a second digit matters
 
-Write $b_n=\Delta^n a_0$ for the Newton coefficients. The congruences imply $p\mid b_n$ for $n\ge p$. For a fixed $n$, that only supplies finitely many primes. The aim is to find a **single cutoff** $D$ so that arbitrarily large primes divide every $b_n$ with $n>D$. Then each such coefficient must vanish, and Newton inversion gives a polynomial.
+Write $b_n=\Delta^n a_0$ for the Newton coefficients. The congruences imply $p\mid b_n$ for $n\ge p$. For a fixed $n$, that only supplies finitely many primes. The aim is to find a **single cutoff** $D$ so that arbitrarily large primes divide every $b_n$ with $n\gt D$. Then each such coefficient must vanish, and Newton inversion gives a polynomial.
 
 A small example illustrates the arithmetic in Section 7. The indices 2 and 7 agree modulo 5. The binomial coefficient in the third column tells them apart.
 
@@ -31,7 +31,7 @@ A small example illustrates the arithmetic in Section 7. The indices 2 and 7 agr
 
 Together the two residue tests recover $m$ modulo 25. The [general lemma](Ruzsa/ModTwo.lean#L158) also handles comparison with a rational number whose denominator is prime to $p$.
 
-The hard step is making both tests available for the **same** auxiliary index. Sections 5–7 construct a family of series with bounded reduced degree and choose one of maximal degree $m$. The two tests force $p^2\mid vm-u$ for some $u/v$ on a fixed finite list. Since $|vm-u|<p^2$, this forces $m=u/v$. [Follow the argument module by module →](GUIDE.md)
+The hard step is making both tests available for the **same** auxiliary index. Sections 5–7 construct a family of series with bounded reduced degree and choose one of maximal degree $m$. The two tests force $p^2\mid vm-u$ for some $u/v$ on a fixed finite list. Since $|vm-u|\lt p^2$, this forces $m=u/v$. [Follow the argument module by module →](GUIDE.md)
 
 ## Check the proof
 
