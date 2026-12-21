@@ -1,0 +1,30 @@
+{
+  "export_file_path": "targets.ndjson",
+  "use_stdin": false,
+  "num_threads": 5,
+  "stack_size_bytes": 67108864,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "Ruzsa.primary_pseudo_polynomial",
+    "Ruzsa.ruzsa_conjecture",
+    "Ruzsa.ruzsa_sharpness"
+  ],
+  "pp_to_stdout": true,
+  "pp_options": {
+    "all": false,
+    "explicit": false,
+    "universes": false,
+    "proofs": false,
+    "indent": 2,
+    "width": 110,
+    "declar_sep": "\n\n"
+  },
+  "print_success_message": true
+}

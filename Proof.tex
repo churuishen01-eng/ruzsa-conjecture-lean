@@ -1,0 +1,229 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,fancyhdr,hyperref}
+\definecolor{navy}{HTML}{152C40}
+\definecolor{accent}{HTML}{006861}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Ruzsa's conjecture and the prime-step condition},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Congruence-preserving sequences}
+\fancyhead[R]{\small\sffamily\color{accent}Research draft \quad 21 December 2026}
+\fancyfoot[L]{\small\sffamily\color{navy}Lean 4.37.1 \quad / \quad For independent review}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\sect}[3]{\clearpage\phantomsection\pdfbookmark[1]{#2}{s#1}{\LARGE\bfseries\color{navy}{\color{accent}#1}\quad #2\par}{\small\sffamily\color{accent}Lean modules \enspace #3\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\medskip{\large\sffamily\bfseries\color{accent}#1\par}\nopagebreak}
+\newcommand{\N}{\mathbb N}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\lc}{\operatorname{lc}}\newcommand{\tht}{\theta}
+\begin{document}
+\color{navy}
+{\huge\bfseries Ruzsa's conjecture and the\\[2pt]prime-step condition\par}
+\sub{Theorem}
+Let $a\colon\N\to\Z$, where $\N$ starts at zero. Suppose that
+\[
+  a_{n+p}\equiv a_n\pmod p\quad(n\ge0,\ p\text{ prime}),\qquad
+  \limsup_{n\to\infty}|a_n|^{1/n}<e .
+\]
+Then a single $P\in\Q[X]$ satisfies $P(n)=a_n$ at every nonnegative integer.
+The same conclusion follows if the congruences hold for every positive step. The strict inequality is sharp even under that stronger hypothesis.
+
+\sub{Why the cutoff matters}
+Put $\Delta a_n=a_{n+1}-a_n$ and $b_n=\Delta^n a_0$. For a prime $p$, reduction of the shift $E$ gives $(E-1)^p\equiv E^p-1$. Applying further differences shows that $p\mid b_n$ whenever $n\ge p$. For fixed $n$ this only gives finitely many divisors. The aim is to prove
+\[
+  \exists D\quad\forall B\quad\exists\text{ a prime }p>B
+       \quad\forall n>D,\quad p\mid b_n.
+\]
+Sections 1--4 build a differential system with a finite list of rational exponents. Sections 5--7 use two operators to obtain a congruence modulo $p^2$ with one of these numbers. A size bound turns the congruence into equality.
+
+\sub{Context and scope}
+The statements are Conjectures 2 and 1 in [1]. Perelli and Zannier had obtained a polynomial-coefficient recurrence in this growth range. Delaygue [2] proves polynomiality with at most two singular directions of the generating function. The argument here does not impose that condition. All bounds refer to a fixed infinite sequence.
+
+\sub{How to read this draft}
+AI generated most of the mathematical argument, the Lean code and the exposition. This note follows the seven sections of the Chinese account. The local proof checkers examined the formal declarations. The prose, interpretation of the statements and priority remain open for independent review. See \texttt{VERIFY.md} for reproduction instructions.
+
+\vfill
+{\small [1] \'E. Delaygue and T. Rivoal, \emph{On primary pseudo-polynomials (Around Ruzsa's Conjecture)}, Int. J. Number Theory \textbf{18} (2022), 1613--1636. \href{https://arxiv.org/pdf/2102.01534}{Preprint, pp. 3--6}.\par
+[2] \'E. Delaygue, \emph{On Ruzsa's conjecture on congruence preserving functions}, Bull. London Math. Soc. \textbf{58} (2026), \href{https://doi.org/10.1112/blms.70332}{e70332}.\par}
+
+\clearpage\linespread{1.14}\selectfont\sect{01}{Detecting relations from a short prefix}{Growth, Newton, Primes, RankDet, Rank}
+Fix $0<t<1$ and $C\in\mathbb R$. For $R\ge1$ integral, let $u_i(n)$ be any finite family of integer sequences satisfying
+\[
+ |u_i(n)|\le\exp(CR+tn),\qquad
+ u_i(n+p)\equiv u_i(n)\pmod p\quad(p>R\text{ prime}).
+\]
+There is an integer $K$ depending only on $C,t$ such that every rational linear combination vanishing in the first $KR$ positions vanishes identically.
+
+\sub{A minor with minimal total row index}
+Suppose a combination first survives at $m\ge R$. Include all columns $u_i(n+j)$ with $0\le j<R$ and truncate to rows $0,\ldots,m$. The growth bound still holds with $C+t$ in place of $C$. Choose a basis of columns over $\Q$, of size $d$. Among all nonzero $d$-row minors of these columns choose one, $\mathcal D$, minimizing $S=\sum_i n_i$, the sum of its row indices.
+
+For each prime $p>R$, simultaneously subtract the original row $n_i-p$ from every selected row $n_i\ge p$. The determinant stays unchanged. In its multilinear expansion every term with a lowered row is zero by minimality or repetition. Every changed row is now divisible by $p$. Consequently
+\[
+ \prod_{i=1}^d\prod_{R<p\le n_i}p\ \mid\ \mathcal D,\qquad
+ |\mathcal D|\le d!\exp((C+t)Rd+tS).
+\]
+For fixed $t<u<1$, the prime number theorem bounds the logarithm of the product below by $uS-O(Rd)$. Hence $(u-t)S\le O(Rd)+\log(d!)$. Since $S\ge d(d-1)/2$ and $\log(d!)=o(d^2)$, this gives $d=O(R)$ and $S=O(R^2)$.
+
+\sub{Why the translations are needed}
+The first nonzero row $\ell$ of any combination on the truncation must be selected. Otherwise express row $\ell$ in terms of the selected rows. Any nonzero coefficient of a later row would let us replace that row by $\ell$ while retaining a nonzero determinant, contradicting minimality. Earlier rows all vanish on the combination.
+
+The $R$ translations of the original combination have first nonzero positions $m,m-1,\ldots,m-R+1$. All these indices occur among the selected rows. Thus $R(m-R)\le S$, and $m=O(R)$. Enlarging $K$ also covers $m<R$.
+
+\sect{02}{The Newton series and a cyclic system}{Columns, Control, Dependent, Theta, System, Raw}
+Choose $B$ and $0<t<1$ so that $|a_n|\le e^{B+tn}$ for all $n$, absorbing the finite initial segment into $B$. Write
+\[
+ g=\sum_{n\ge0} b_n X^n,\qquad \theta=X\,d/dX,\qquad
+ B_j=\binom{\theta}{j},\qquad B_jg=\sum_n\binom nj b_n X^n.
+\]
+If $g=0$, Newton inversion gives $a_n=0$. Assume $g\ne0$.
+
+\sub{Transporting the prefix bound}
+Set $u_j(n)=\binom nj\Delta^j a_{n-j}$ for $n\ge j$ and zero otherwise. Newton inversion and $\binom nk\binom kj=\binom nj\binom{n-j}{k-j}$ yield
+\[
+ u_j(n)=\sum_{k=0}^n\binom nk\binom kj b_k .
+\]
+For $i,j\le R$, dropping the first $R$ coefficients of $X^iB_jg$ gives the Newton coefficients of $\Delta^{R-i}u_j$. For $p>R$, the sequence $u_j$ has period $p$ modulo $p$ from index $R$ on, since $j!$ is invertible modulo $p$. For $t<t'<1$, use
+\[
+ \binom nj(t'-t)^j\le(1+t'-t)^n\le e^{(t'-t)n}
+\]
+and expand the differences to bound $\Delta^{R-i}u_j(n+R)$ by $e^{O(R)+t'n}$ in absolute value. The Newton transform and its inverse preserve the length of an initial zero segment. A relation vanishing for $(K+2)R$ coefficients therefore vanishes for $(K+1)R$ source terms after dropping $R$ terms and inverting. Shift the sources by $R$ and apply Section 1. Thus a prefix of length $O(R)$ detects every relation. For any fixed $K'$, the first $K'R$ coefficients have size $e^{O_{K'}(R)}$ by $|b_n|\le 2^ne^{B+tn}$. Both properties extend to combinations of the $B_j$ with integer coefficients bounded by $R$.
+
+\sub{A relation of least order}
+Each fixed $T^k$ has integral coefficients in the binomial basis. For sufficiently large $R$, take more fixed iterates $\theta^k g$ than the constant in the prefix bound and multiply each by $1,\ldots,X^R$. There are more columns than rows to check. Clear denominators and take a nonzero relation of least order $r\ge1$. With $Y=(g,\theta g,\ldots,\theta^{r-1}g)^{\rm t}$ it gives $Q\theta Y=CY$, with $0\ne Q\in\Z[X]$ and $C$ integral polynomial, having $Q$ on the superdiagonal and zeros elsewhere above the last row. The components of $Y$ are independent over $\Q(X)$.
+
+Set $P_0=e_0$ and $P_{j+1}=Q\theta P_j-j(Q+\theta Q)P_j+P_jC$. The product rule gives $j!Q^jB_jg=P_jY$ and $\deg P_j\le Mj$ for $M$ bounding all degrees of $Q,C$.
+
+\sect{03}{Denominators and regularity at infinity}{Siegel, SmallRelation, SumBound, Clear, Regular, Reduced}
+Fix $L\ge1$. For $0\le j\le L$, put
+\[
+ W_j^0=(L!/j!)Q^{L-j}P_j,\qquad L!Q^L B_jg=W_j^0Y.
+\]
+The entries have degree at most $ML$. We need a common denominator much smaller than $L!$.
+
+\sub{Binary sums and a common denominator}
+For $U=\sum_{j\le L}\epsilon_jB_jg$, with $\epsilon_j=0$ or $1$, seek $VU=PY$ in integer polynomials of degrees at most $2R$, where $R$ is a sufficiently large fixed multiple of $L$. By Section 2, $O(R)$ coefficients suffice. There are $a=O(R)$ unknowns and matrix entries of size $e^{O(R)}$. Multiplying the known solution $(L!Q^L,\sum_j\epsilon_jW_j^0)$ by $1,X,\dots,X^{R-1}$ gives $R$ independent solutions. Thus the rank $b$ satisfies $a-b\ge R$.
+
+Restrict to independent equations. An integer box $[0,H_0]^a$ has at most $(H_0 e^{O(R)})^b$ images. For $H_0$ of order $e^{C_1R}$ with $C_1$ sufficiently large, two points have the same image. Their difference gives a nonzero solution of height $e^{O(L)}$ with $V\ne0$ by independence of $Y$. Cross multiplication yields
+\[
+ V\sum_j\epsilon_jW_j^0=L!Q^LP.
+\]
+By multiplicativity of polynomial content, $|\lc V|$ clears the denominator of $\sum_j\epsilon_j W_j^0/L!$. Let $d$ be the least common denominator of all $W_j^0/L!$. For each prime dividing $d$, choose a coefficient attaining its maximal denominator valuation. Flipping the corresponding bit changes that coefficient of the sum by the chosen amount. At least one of each pair thus needs the full prime power. Averaging log denominators over the bits gives $\frac12\log d\le O(L)$.
+
+\sub{The highest degree of the last row}
+Write $q=\deg Q$. If $\sigma=\max_{i<r}(\deg C_{r-1,i}-q)/(r-i)>0$ (ignore zero entries), assign $X^k$ in position $i$ weight $k+\sigma i$. In the recursion for $P_j$, the terms of weight $j(q+\sigma)$ have coefficient row $e_0A_*^j$. Here $A_*$ has $\lc Q$ on its superdiagonal and only the leading entries attaining the maximum in the last row. The derivative and scalar terms have strictly lower weight at the next step.
+
+The row never vanishes. It shifts to the first nonzero position of the last row, then stays in an invertible trailing block. A nonzero leading coefficient thus has absolute value at most $C_2^j$. Apply the small solution above to $U=B_jg$ with $L=j$. Comparing leading coefficients in $VP_j=j!Q^jP$ forces $j!\le e^{O(j+1)}C_2^j$, a contradiction. Thus $\deg C\le q$ and
+\[
+ H B_jg=W_jY,\quad H=dQ^L,\quad W_j=dW_j^0/L!\in\Z[X]^r,\quad
+ \deg W_j\le Lq,\quad d\le e^{O(L)}. \tag{1}
+\]
+
+\sect{04}{A split annihilator at infinity}{TopAdd, TopTheta, TopAction, TopInitial, Cyclic, Vandermonde, Split}
+Let $A=[X^q]C/\lc Q$. For $u=UY$ the rational row $U$ is unique. When it is bounded at infinity, call $U(\infty)$ its leading row. Since
+\[
+ \theta(UY)=(\theta U+UC/Q)Y,\qquad (\theta U)(\infty)=0,
+\]
+applying $\theta$ multiplies the leading row on the right by $A$. Hence $B_jg$ has leading row $e_0\binom Aj$. By (1), $d(\lc Q)^L$ clears all these rows for $j\le L$.
+
+For $i<r$ we have $e_i=e_0A^i$. Every rational polynomial taking integer values on the nonnegative integers has integral binomial coordinates, given by initial differences. Apply this to $T^i\binom Tj$ and use (1) with length $L+r$. We obtain an integer $1\le D_L\le e^{C_3L}$ such that
+\[
+ D_L\binom Aj\in M_r(\Z)\quad (0\le j\le L),\qquad
+ \binom Aj=\frac{A(A-I)\cdots(A-(j-1)I)}{j!}.
+\]
+
+\sub{An integral matrix with entries smaller than one}
+Fix a large integer $R$ and let $n=Rh$ for $h$ sufficiently large. Enumerate the distinct polynomials $i+kT$ for $0\le i<h$, $0\le k<R$ as $x_1,\ldots,x_n$. The Vandermonde identity in the commutative ring $\Q[T]$ gives
+\[
+ \det\left(D_n\binom{x_i}j\right)_{1\le i\le n,\ 0\le j<n}
+ =D_n^n\,\frac{\prod_{i<l}(x_l-x_i)}{\prod_{j<n}j!}. \tag{2}
+\]
+Evaluate the polynomial identity at $T=A$ after taking the determinant. The left side becomes an integer matrix, since $\binom{i+kT}j$ is integer-valued on the nonnegative integers and has degree at most $j$.
+
+Choose $h\ge R\max |A_{ij}|$. Each difference matrix has entries of absolute value at most $4h$. With $s=n(n-1)/2$, every entry of their product has absolute value at most $(4rh)^s$. Also $\prod_{j<n}j!\ge(n/12)^s$ for large $n$, by summing Stirling's estimate. Thus each resulting entry is bounded by $e^{C_3 n^2}(48r/R)^s$. Taking $C_3\ge0$ and $R>48r e^{4C_3}$ makes this strictly smaller than one.
+
+The matrix vanishes. Remove nonzero scalar factors and normalize the remaining linear factors to obtain a fixed list of rationals, with multiplicities, such that
+\[
+                    \prod_{\nu=1}^{s_0}(A-\alpha_\nu I)=0. \tag{3}
+\]
+This is all the information about the matrix at infinity needed below.
+
+\sect{05}{Selecting a prime and a basis of rows}{PrimeGood, Initial, Pivot, PeakArithmetic}
+Fix an integer $D\ge1$ bounding the absolute numerators and positive denominators in (3). For arbitrarily large $L$, take $d$ from (1). We can choose arbitrarily large primes $p>r,D$ with $p\nmid\lc Q$ and
+\[
+ p^2>(p+(r+1)Lq)D+D,\qquad (v_p(d)+1)p(r+2)\le L. \tag{4}
+\]
+Indeed, restrict to $\delta L<p\le L/(2(r+2))$ with fixed small $\delta>0$. The first inequality holds for large $L$. Failure of the second throughout the interval would give $v_p(d)>L/(2p(r+2))$. Summing against $\log p$ contradicts $\log d\le C_4L$ when $\delta$ is small enough. By the prime number theorem and partial summation, the sum of $(\log p)/p$ on that interval tends to $\log(1/(2(r+2)\delta))$.
+
+\sub{A block of rows with unchanged minimum valuation}
+Write $v_p(F)$ for the least valuation of the coefficients of a nonzero integral polynomial. Let $s_l$ be the smallest valuation of a nonzero determinant of $r$ rows among $W_0,\ldots,W_l$. Since $\theta^i$ is an integral combination of $B_0,\ldots,B_i$, the rows of $HI_r$ are integral combinations of the first $r$ rows. Thus
+\[
+ 0\le s_l\le r v_p(d)\qquad(l\ge r-1).
+\]
+The numbers $s_l$ are nonincreasing. Starting at $p$ and increasing by $p$, we must see $s_K=s_{K+p}$ for some positive multiple $K$ of $p$ with $K+p\le L$. Otherwise $r v_p(d)+1$ strict drops, all possible within (4), would make the minimum negative.
+
+Take a minimizing matrix $M$ from the first $K+1$ rows with indices $k_i$, and put $Z_i=B_{k_i}g$. Then $HZ=MY$. Say $u\in\Z[[X]]$ satisfies the \emph{basis condition} if $bu=aZ$ for integral polynomials $b,a_i$ with $\bar b\ne0$ modulo $p$. For $j\le K+p$, Cramer's rule expresses $W_j$ in this basis. Both the denominator $\det M$ and all replacement determinants are divisible by $p^{s_K}$. Cancel this power. The denominator now survives, so every such $B_jg$ satisfies the condition.
+
+\sub{Reusing the same basis}
+The condition survives addition, polynomial multiplication and cancellation of factors nonzero modulo $p$. For $l\le p$, $B_l Z_i$ is an integral combination of $B_jg$ with $j\le k_i+l$, by the binomial expansion of the integer-valued polynomial $\binom Tl\binom T{k_i}$. Apply $B_l$ to $bu=aZ$ and use
+\[
+ B_l(fu)=\sum_{i=0}^l (B_i f)(B_{l-i}u).
+\]
+Induction on $l$ followed by cancellation of $b$ gives the condition for $B_lu$. In particular we may apply $B_p$ repeatedly using just the extra $p$ rows above.
+
+\sect{06}{Bounding the last surviving index}{TopInitial, TopAction, TopTheta, Pivot, PeakDefs}
+For the same $p,L,M,Z$, impose a second condition on $u$. The \emph{leading row condition} requires an integer $c\ne0$, a polynomial $s\in\Z[X]$, and an integral polynomial row $P$ such that
+\[
+ csu=PY,\qquad p\nmid\lc s,\qquad \deg P_i\le\deg s\quad(i<r). \tag{5}
+\]
+It allows $p\mid c$. The row $U=P/(cs)$ is bounded at infinity, and $s$ retains its degree upon reduction. Both conditions hold for $g$.
+
+\sub{An operator followed by a shift}
+For $F\in\Q[T]$ taking integer values on $\N$, define
+\[
+ F(\theta)\sum_n u_nX^n=\sum_n F(n)u_nX^n .
+\]
+If (5) holds, $F(\theta)u$ also satisfies it and its leading row is $U(\infty)F(A)$. One application of $\theta$ uses the denominator $cs^2Q$. This works because $p\nmid\lc Q$ and the formula of Section 4 respects the degree bound. Take common polynomial denominators for sums and absorb any scalar denominator in $c$. This computation takes place entirely in characteristic zero.
+
+If $F(A)=0$, each nonzero numerator component then has degree strictly less than the polynomial denominator. Hence $XF(\theta)u$ still satisfies (5). For $F$ in the ring generated over $\Z$ by $T$ and $\binom Tp$, Section 5 also keeps the basis condition after applying $XF(\theta)$.
+
+\sub{A bound independent of the representation}
+Suppose both conditions hold and $\bar u$ is a nonzero polynomial of degree $m$. Put $D_0=Lq$. From $HZ=MY$ and (5) we get
+\[
+ c(\det M)su=\sum_i R_i Z_i,\qquad
+ R_i=H\det(M\text{ with row }i\text{ replaced by }P).
+\]
+The degrees are bounded by $\deg s+(r+1)D_0$. We must still ensure that the left side survives reduction. From $bu=aZ$ and independence of the entries of $Z$ over $\Q(X)$, we have $bR_i=c(\det M)s a_i$. Since $\bar b\ne0$, multiplicativity of content allows the full common power of $p$ in $c\det M$ to be cancelled from all $R_i$.
+
+After cancellation the left side has degree at least $m+\deg s$ modulo $p$. Each $\bar Z_i$ has degree below $p$ or vanishes, since $p\mid b_n$ for $n\ge p$. Consequently
+\[
+                       m\le p+(r+1)Lq. \tag{6}
+\]
+The right side is independent of $u$, $s$ and $b$. This makes it possible to maximize $m$ over an entire family of series.
+
+\sect{07}{Two residue digits and the endpoint}{ModTwo, PeakAction, Peak, Endgame, Proof, Sharpness}
+If $\bar g=0$, the chosen $p$ divides all the coefficients. Otherwise, among all series satisfying both conditions whose reductions are nonzero polynomials, take one with maximal reduced degree $m$. By (6) this exists, and $\deg\bar g\le m$.
+
+\sub{Recovering the second digit}
+If $\alpha\in\Q$ has denominator prime to $p$, then $\binom\alpha p$ is $p$-integral because one of the $p$ numerator factors vanishes modulo $p$. In the localization at $p$,
+\[
+ m\equiv\alpha\pmod p,\quad \binom mp\equiv\binom\alpha p\pmod p
+ \quad\Longrightarrow\quad m\equiv\alpha\pmod {p^2}.
+\]
+Indeed, for $f(T)=\prod_{i=0}^{p-1}(T-i)$ the second congruence gives $p^2\mid f(m)-f(\alpha)$. The polynomial divided difference at $m,\alpha$ reduces to $f'(\bar m)=-1$ by the first congruence and $\bar f=T^p-T$. It is a unit.
+
+\sub{Contradicting maximality}
+If no $\alpha_\nu$ matches $m$ modulo $p^2$, choose $j_\nu\in\{1,p\}$ so that $\binom m{j_\nu}$ differs from $\binom{\alpha_\nu}{j_\nu}=a_\nu/d_\nu$ modulo $p$, using reduced fractions. Put
+\[
+ F(T)=\prod_\nu\left(d_\nu\binom T{j_\nu}-a_\nu\right).
+\]
+Each factor vanishes at its corresponding $\alpha_\nu$, so (3) gives $F(A)=0$ with multiplicities included. Also $p\nmid F(m)$. Section 6 gives both conditions for $XF(\theta)u$, whose reduction now has degree $m+1$. This contradicts maximality.
+
+Thus $p^2\mid vm-u_0$ for some $\alpha_\nu=u_0/v$. By (4) and (6),
+\[
+             |vm-u_0|\le D(p+(r+1)Lq)+D<p^2.
+\]
+Hence $m=u_0/v\le D$. Such primes are arbitrarily large, so each fixed $b_n$ with $n>D$ is zero. Newton inversion gives $a_n=\sum_{j=0}^D b_j\binom nj$, as claimed.
+
+\sub{Sharpness at equality}
+Let $\ell_n=\operatorname{lcm}(1,\ldots,n)$ with $\ell_0=1$. Choose $c_n\in\ell_n\Z$ successively to put $a_n=\sum_{j\le n}c_j\binom nj$ in $[\ell_n,2\ell_n)$, using the unit diagonal. Each $\ell_j\binom nj$ preserves all congruences by Vandermonde's identity, since $i\binom ki=k\binom{k-1}{i-1}$ and $i\mid\ell_j$ for $1\le i\le j$. The prime number theorem gives $\log\ell_n\sim n$. The root growth is therefore $e$, excluding eventual polynomiality.
+\end{document}
+

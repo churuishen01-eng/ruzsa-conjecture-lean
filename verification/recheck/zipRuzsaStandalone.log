@@ -1,0 +1,15 @@
+Ruzsa.primary_pseudo_polynomial (a : ℕ → ℤ) (ha : ∀ (p : ℕ), Nat.Prime p → ∀ (n : ℕ), ↑p ∣ a (n + p) - a n)
+  (hg : limsup (fun n => ↑(a n).natAbs ^ (1 / ↑n)) atTop < ENNReal.ofReal (Real.exp 1)) :
+  ∃ P, ∀ (n : ℕ), Polynomial.eval (↑n) P = ↑(a n)
+Ruzsa.ruzsa_conjecture (a : ℕ → ℤ) (ha : ∀ (k n : ℕ), ↑k ∣ a (n + k) - a n)
+  (hg : limsup (fun n => ↑(a n).natAbs ^ (1 / ↑n)) atTop < ENNReal.ofReal (Real.exp 1)) :
+  ∃ P, ∀ (n : ℕ), Polynomial.eval (↑n) P = ↑(a n)
+Ruzsa.ruzsa_sharpness :
+  ∃ a,
+    (∀ (k n : ℕ), ↑k ∣ a (n + k) - a n) ∧
+      limsup (fun n => ↑(a n).natAbs ^ (1 / ↑n)) atTop = ENNReal.ofReal (Real.exp 1) ∧
+        ¬∃ P, ∀ (n : ℕ), ↑(a n) = Polynomial.eval (↑n) P
+'Ruzsa.primary_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.primary_pseudo_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.ruzsa_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.ruzsa_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,14 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Lake version 5.0.0-src+6be762c (Lean version 4.37.1)
+58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+SHA-256 of the official Linux distribution used for verification
+dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1  downloads/lean.tar.zst
+SHA-256 of the joint exported proof (a fresh export need not be byte-identical)
+600e647675b3459858bf65203a7521c771c30e30020333bece177c0dede849a2  expert/targets.ndjson
+Tool checksums
+d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490  lean/bin/lean
+4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542  lean/bin/leanexport
+437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0  lean/bin/leanchecker
+5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe  lean/bin/nanoda_bin
+ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de  lean/bin/con-ron
+4f427da707e247bb9fc63e67ec92fdde3dd73a172d3945af84bec56485324f06  lean/bin/con-leche

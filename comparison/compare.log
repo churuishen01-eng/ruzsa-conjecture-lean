@@ -1,0 +1,31 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Compiling Challenge
+Exporting Challenge
+Compiling RuzsaStandalone
+Ruzsa.primary_pseudo_polynomial (a : ℕ → ℤ) (ha : ∀ (p : ℕ), Nat.Prime p → ∀ (n : ℕ), ↑p ∣ a (n + p) - a n)
+  (hg : limsup (fun n => ↑(a n).natAbs ^ (1 / ↑n)) atTop < ENNReal.ofReal (Real.exp 1)) :
+  ∃ P, ∀ (n : ℕ), Polynomial.eval (↑n) P = ↑(a n)
+Ruzsa.ruzsa_conjecture (a : ℕ → ℤ) (ha : ∀ (k n : ℕ), ↑k ∣ a (n + k) - a n)
+  (hg : limsup (fun n => ↑(a n).natAbs ^ (1 / ↑n)) atTop < ENNReal.ofReal (Real.exp 1)) :
+  ∃ P, ∀ (n : ℕ), Polynomial.eval (↑n) P = ↑(a n)
+Ruzsa.ruzsa_sharpness :
+  ∃ a,
+    (∀ (k n : ℕ), ↑k ∣ a (n + k) - a n) ∧
+      limsup (fun n => ↑(a n).natAbs ^ (1 / ↑n)) atTop = ENNReal.ofReal (Real.exp 1) ∧
+        ¬∃ P, ∀ (n : ℕ), ↑(a n) = Polynomial.eval (↑n) P
+'Ruzsa.primary_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.primary_pseudo_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.ruzsa_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.ruzsa_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exporting RuzsaStandalone
+con-leche: stats: phases: parse 1.6s (index 0.0s), check 14.0s
+con-leche: stats: check pool: 14.015s wall, 4 workers, 74200 records, busy 55.950s (99.8%); tail 0.012s after the last start, 4 busy then, 0.003s worker-time in it (7.5%)
+con-leche: stats: peak RSS 0.73 GiB
+con-leche: stats: phases: parse 15.9s (index 0.0s), check 1.8s
+con-leche: stats: check pool: 1.825s wall, 4 workers, 16417 records, busy 7.254s (99.3%); tail 0.023s after the last start, 4 busy then, 0.062s worker-time in it (66.0%)
+con-leche: stats: peak RSS 0.73 GiB
+con-leche: accepted 16416 declarations, 3 axioms justified by the solution RuzsaStandalone.ndjson (74200 declarations accepted) (--verified)
+con-leche: axiom Ruzsa.primary_pseudo_polynomial justified by the solution
+con-leche: axiom Ruzsa.ruzsa_conjecture justified by the solution
+con-leche: axiom Ruzsa.ruzsa_sharpness justified by the solution
+Comparison completed with exit status 0.

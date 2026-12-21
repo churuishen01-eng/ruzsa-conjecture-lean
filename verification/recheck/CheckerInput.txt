@@ -1,0 +1,23 @@
+import Mathlib
+open Filter
+open scoped ENNReal
+
+-- Input statements for the external checker, isolated from all proof code.
+-- This file is never imported by the implementation.
+axiom Ruzsa.primary_pseudo_polynomial :
+    ∀ (a : ℕ → ℤ), (∀ p : ℕ, Nat.Prime p → ∀ n : ℕ, (↑p : ℤ) ∣ a (n+p) - a n) →
+    limsup (fun n : ℕ ↦ (↑(Int.natAbs (a n)) : ℝ≥0∞) ^ ((1 : ℝ) / n)) atTop <
+      ENNReal.ofReal (Real.exp 1) →
+    ∃ P : Polynomial ℚ, ∀ n : ℕ, P.eval (n : ℚ) = (a n : ℚ)
+
+axiom Ruzsa.ruzsa_conjecture :
+    ∀ (a : ℕ → ℤ), (∀ k n : ℕ, (↑k : ℤ) ∣ a (n+k) - a n) →
+    limsup (fun n : ℕ ↦ (↑(Int.natAbs (a n)) : ℝ≥0∞) ^ ((1 : ℝ) / n)) atTop <
+      ENNReal.ofReal (Real.exp 1) →
+    ∃ P : Polynomial ℚ, ∀ n : ℕ, P.eval (n : ℚ) = (a n : ℚ)
+
+axiom Ruzsa.ruzsa_sharpness :
+    ∃ a : ℕ → ℤ, (∀ k n : ℕ, (↑k : ℤ) ∣ a (n+k) - a n) ∧
+    limsup (fun n : ℕ ↦ (↑(Int.natAbs (a n)) : ℝ≥0∞) ^ ((1 : ℝ) / n)) atTop =
+      ENNReal.ofReal (Real.exp 1) ∧
+    ¬ (∃ P : Polynomial ℚ, ∀ n : ℕ, (a n : ℚ) = P.eval (n : ℚ))

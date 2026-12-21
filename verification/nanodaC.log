@@ -1,0 +1,51 @@
+theorem Ruzsa.primary_pseudo_polynomial (a : Nat → Int)
+  (ha :
+    (forall (p : Nat),
+    Nat.Prime p → (forall (n : Nat),
+    Dvd.dvd (Nat.cast p) (HSub.hSub (a (HAdd.hAdd n p)) (a n)))))
+  (hg :
+    LT.lt
+      (Filter.limsup
+        (fun (n : Nat) => HPow.hPow (Nat.cast (Int.natAbs (a n))) (HDiv.hDiv (OfNat.ofNat 1) (Nat.cast n)))
+        Filter.atTop) (ENNReal.ofReal (Real.exp (OfNat.ofNat 1)))) :
+  Exists
+    (fun (P : Polynomial Rat) => forall (n : Nat), Eq (Polynomial.eval (Nat.cast n) P) (Int.cast (a n))) :=
+  _
+
+theorem Ruzsa.ruzsa_conjecture (a : Nat → Int)
+  (ha : (forall (k n : Nat), Dvd.dvd (Nat.cast k) (HSub.hSub (a (HAdd.hAdd n k)) (a n))))
+  (hg :
+    LT.lt
+      (Filter.limsup
+        (fun (n : Nat) => HPow.hPow (Nat.cast (Int.natAbs (a n))) (HDiv.hDiv (OfNat.ofNat 1) (Nat.cast n)))
+        Filter.atTop) (ENNReal.ofReal (Real.exp (OfNat.ofNat 1)))) :
+  Exists
+    (fun (P : Polynomial Rat) => forall (n : Nat), Eq (Polynomial.eval (Nat.cast n) P) (Int.cast (a n))) :=
+  _
+
+theorem Ruzsa.ruzsa_sharpness :
+  Exists
+    (fun (a : Nat → Int) =>
+    And (forall (k n : Nat), Dvd.dvd (Nat.cast k) (HSub.hSub (a (HAdd.hAdd n k)) (a n)))
+      (And
+        (Eq
+          (Filter.limsup
+            (fun (n : Nat) =>
+            HPow.hPow (Nat.cast (Int.natAbs (a n))) (HDiv.hDiv (OfNat.ofNat 1) (Nat.cast n))) Filter.atTop)
+          (ENNReal.ofReal (Real.exp (OfNat.ofNat 1))))
+        (Not
+          (Exists
+            (fun (P : Polynomial Rat) =>
+            forall (n : Nat),
+            Eq (Int.cast (a n)) (Polynomial.eval (Nat.cast n) P)))))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 76817 declarations with no errors
+Process exit code: 0

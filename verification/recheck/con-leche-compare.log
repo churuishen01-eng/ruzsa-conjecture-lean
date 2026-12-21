@@ -1,0 +1,11 @@
+con-leche: stats: phases: parse 2.1s (index 0.0s), check 17.3s
+con-leche: stats: check pool: 17.342s wall, 3 workers, 74200 records, busy 51.938s (99.8%); tail 0.010s after the last start, 3 busy then, 0.001s worker-time in it (5.5%)
+con-leche: stats: peak RSS 0.68 GiB
+con-leche: stats: phases: parse 19.7s (index 0.0s), check 1.7s
+con-leche: stats: check pool: 1.788s wall, 3 workers, 16417 records, busy 5.348s (99.6%); tail 0.020s after the last start, 3 busy then, 0.054s worker-time in it (90.9%)
+con-leche: stats: peak RSS 0.68 GiB
+con-leche: accepted 16416 declarations, 3 axioms justified by the solution targets.ndjson (74200 declarations accepted) (--verified)
+con-leche: axiom Ruzsa.primary_pseudo_polynomial justified by the solution
+con-leche: axiom Ruzsa.ruzsa_conjecture justified by the solution
+con-leche: axiom Ruzsa.ruzsa_sharpness justified by the solution
+Process exit code: 0

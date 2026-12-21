@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=22mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{teal}{HTML}{006861}
+\usepackage[colorlinks=true,urlcolor=teal,pdftitle={Ruzsa's conjecture on congruence-preserving sequences}]{hyperref}
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\newcommand{\head}[1]{\par\vspace{5pt}{\color{teal}\sffamily\bfseries\large #1}\par\nopagebreak}
+\newcommand{\byline}{} % Add the author name, contact details and release link before publication.
+\begin{document}
+\color{ink}
+{\sffamily\small\color{teal}\textbf{NUMBER THEORY}\quad / \quad DRAFT FOR REVIEW\hfill 21 DECEMBER 2026}\par
+{\color{teal}\hrule height .8pt}
+\vspace{11pt}
+{\LARGE\bfseries Ruzsa's conjecture on congruence-preserving\\[3pt] sequences and its prime-step form\par}
+\byline
+\head{The result}
+Let $(a_n)_{n\geq 0}$ be a sequence of integers. Suppose that
+\[
+ a_{n+p}\equiv a_n\pmod p\quad\text{for every }n\geq0\text{ and every prime }p,
+ \qquad \limsup_{n\to\infty}|a_n|^{1/n}<e.
+\]
+Then there is a polynomial $P\in\mathbb Q[X]$ such that $a_n=P(n)$ for all $n\geq0$.
+
+This is Conjecture 2 in [1]. Restricting the all-moduli hypothesis to primes gives Ruzsa's original conjecture as a corollary. The Lean project also formalizes the known sharpness of the strict inequality. At equality, even congruences for all positive moduli allow a nonpolynomial sequence.
+\head{The key change of quantifiers}
+Write $b_n=\Delta^n a_0$ for the Newton coefficients. For each prime $p$, the congruences give $p\mid b_n$ whenever $n\geq p$. For fixed $n$, this supplies only finitely many divisors. The argument establishes a cutoff independent of the prime:
+\[
+   \exists d\in\mathbb N\quad\forall B\in\mathbb N\quad\exists\,p>B\text{ prime}\quad
+   \forall n>d,\quad p\mid b_n .
+\]
+For any $n>d$, choosing $B=|b_n|$ gives $b_n=0$. Newton inversion now expresses $a_n$ as a finite linear combination of binomial polynomials.
+
+The main work is to prove the uniform cutoff. A differential system for the Newton series yields a fixed finite list of rational numbers $u/v$ with $v>0$. For suitable large primes, a coefficient surviving modulo $p$ at index $n$ leads to an index $m\geq n$ with $p^2\mid mv-u$ for one of these numbers. The size estimates give $|mv-u|<p^2$, forcing $m=u/v$. The finite list thus bounds $n$ independently of $p$.
+\head{Checking the formal proof}
+AI generated most of the proof, code and text. See \texttt{RuzsaStandalone.lean}. A separate specification imports only Mathlib. A local run of \texttt{con-leche} in verified comparison mode accepted all three targets. See \texttt{VERIFY.md} for the commands and logs. Independent checks of the statements and the proof are welcome.
+
+\head{Reproduction}
+Use Lean 4.37.1 on Linux with Git, Bash, \texttt{leanexport} and \texttt{con-leche}. Run from the project root
+\begin{quote}\small\ttfamily
+lake exe cache get\\
+lake env bash comparison/compare.sh
+\end{quote}
+The comparison builds the proof and the three targets separately. The proof depends only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+\vfill
+{\color{teal}\hrule height .45pt}
+{\small
+[1] \'E. Delaygue and T. Rivoal, \emph{On primary pseudo-polynomials (Around Ruzsa's Conjecture)}, Int. J. Number Theory \textbf{18} (2022), 1613--1636. \href{https://arxiv.org/pdf/2102.01534}{Preprint, pp. 3--4}.\par
+[2] \'E. Delaygue, \emph{On Ruzsa's conjecture on congruence preserving functions}, Bull. London Math. Soc. \textbf{58} (2026), \href{https://doi.org/10.1112/blms.70332}{e70332}. This paper treats an additional hypothesis on singular directions.\par}
+\end{document}
+

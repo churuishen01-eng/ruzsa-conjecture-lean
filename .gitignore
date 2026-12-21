@@ -1,0 +1,10 @@
+.lake/
+*.olean
+*.olean.*
+*.ilean
+*.ndjson
+*.ir
+*.ir.sig
+*.aux
+*.out
+.DS_Store

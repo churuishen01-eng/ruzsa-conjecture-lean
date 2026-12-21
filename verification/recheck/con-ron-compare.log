@@ -1,0 +1,5 @@
+con-ron: accepted 16416 declarations, 3 axioms justified by the solution targets.ndjson (74200 declarations accepted) (--verified)
+con-ron: axiom Ruzsa.primary_pseudo_polynomial justified by the solution
+con-ron: axiom Ruzsa.ruzsa_conjecture justified by the solution
+con-ron: axiom Ruzsa.ruzsa_sharpness justified by the solution
+Process exit code: 0

@@ -1,0 +1,5 @@
+'Ruzsa.primary_pseudo_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.ruzsa_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.StatementAudit.conjecture_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.StatementAudit.tail_eq_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruzsa.StatementAudit.endpoint_fails' depends on axioms: [propext, Classical.choice, Quot.sound]

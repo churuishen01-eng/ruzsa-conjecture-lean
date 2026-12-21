@@ -1,0 +1,10 @@
+con-leche: reading targets.ndjson
+con-leche: parse done: 74200 fold records — the file's 74200, 0 built-in prelude records synthesised t=1.5s (parse 1.5s)
+con-leche: checking: 74200 declarations on 4 workers t=1.5s
+con-leche: check done: 74200 declarations t=15.6s (check 14.0s)
+con-leche: done: parse 1.5s, check 14.0s, 4 workers t=15.6s
+con-leche: stats: phases: parse 1.5s (index 0.0s), check 14.0s
+con-leche: stats: check pool: 14.077s wall, 4 workers, 74200 records, busy 56.127s (99.6%); tail 0.012s after the last start, 4 busy then, 0.002s worker-time in it (5.1%)
+con-leche: stats: peak RSS 0.68 GiB
+con-leche: accepted 74200 declarations (--verified)
+Process exit code: 0

@@ -1,0 +1,7 @@
+con-ron: reading targets.ndjson
+con-ron: parse done: 74200 fold records — the file's 74200, 0 built-in prelude records synthesised; store 10482856 expression, 4089 level, 472350 name nodes t=4.947s (parse 4.947s)
+con-ron: checking: 74200 declarations on 4 workers t=4.947s
+con-ron: check done: 74200 declarations t=15.025s (check 10.078s)
+con-ron: done: parse 4.947s, check 10.078s, 4 workers t=15.025s
+con-ron: accepted 74200 declarations (--verified)
+Process exit code: 0
